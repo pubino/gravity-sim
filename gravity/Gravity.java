@@ -140,34 +140,35 @@ class GravityCanvas extends Canvas implements Runnable
 		for (int j=0; j<n; j++) p[j] = new Body();
 	}
 
-	private Thread myThread = null;
+	private volatile Thread myThread = null;
+	private volatile boolean running = false;
+
 	public void start() {
 	    if (myThread == null) {
+		running = true;
 		myThread = new Thread(this, "Planets");
 		myThread.start();
 	    }
 	}
 
-	@SuppressWarnings("deprecation")
 	public void stop()
 	{
+	    running = false;
 	    if (myThread != null) {
-		myThread.stop();
+		myThread.interrupt();
 		myThread = null;
 	    }
 	}
 
 	public void run()
 	{
-		Thread runThread = Thread.currentThread();
-
 		int i, j;
 
 		double G = 1; // 1/p[0].m;
 		double t = 0;
 		double dt = 0.03;
 
-		while (myThread == runThread) {
+		while (running) {
 		    t += dt/2;
 		    for (j=0; j<n; j++) {
 			p[j].x += p[j].vx * dt;
@@ -189,10 +190,12 @@ class GravityCanvas extends Canvas implements Runnable
 			p[j].vx += p[j].ax * dt;
 			p[j].vy += p[j].ay * dt;
 		    }
-		}
 
-		try { Thread.sleep(10); }
-		catch( InterruptedException e ) {}
+		    try { Thread.sleep(10); }
+		    catch( InterruptedException e ) {
+			break;
+		    }
+		}
 	}
 
 	public void setData(double m0, double m1,
