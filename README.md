@@ -1,6 +1,6 @@
 # Gravity Simulator
 
-Part of [Prof. Robert Vanderbei's Java Applications](https://pubino.github.io/vanderbei-apps).
+Part of [Prof. Robert Vanderbei's Java Applications](https://pubino.github.io/vanderbei-apps#gravity-sim).
 
 An interactive Java application for simulating two-body gravitational dynamics. Originally developed by Professor Robert Vanderbei, Princeton University (1997).
 
