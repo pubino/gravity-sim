@@ -97,8 +97,3 @@ The simulation uses Euler integration to solve Newton's equations of motion:
 4. **Velocity Update**: v += a * dt
 
 The gravitational constant G is normalized to 1 for simplicity.
-
-## License
-
-Copyright 1997, Princeton University.
-Based on original work by Robert Vanderbei.
