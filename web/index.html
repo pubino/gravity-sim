@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Explore the motion of Earth and Moon under mutual gravity. Change their starting positions and velocities, then follow the orbit one step at a time.">
+  <title>Gravity Simulator</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow"><a href="https://pubino.github.io/vanderbei-apps/#gravity-sim">Vanderbei’s applications</a> · Princeton University</p>
+      <h1>Gravity Simulator</h1>
+      <p class="intro">Explore the motion of Earth and Moon under mutual gravity. Change their starting positions and velocities, then follow the orbit one step at a time.</p>
+    </header>
+
+    <section class="panel" aria-labelledby="simulation-heading">
+      <h2 id="simulation-heading">Simulation</h2>
+      <div class="viewer">
+        <div class="sky">
+          <div class="sky-frame">
+            <canvas id="sky" width="640" height="640" role="img" aria-label="Positions of Earth and Moon in the simulated orbit"></canvas>
+            <span id="loading" class="loading">Loading Python…</span>
+          </div>
+          <ul class="plot-legend" aria-label="Body colors">
+            <li><span class="swatch earth"></span> Earth</li>
+            <li><span class="swatch moon"></span> Moon</li>
+          </ul>
+          <dl class="facts">
+            <div><dt>Step</dt><dd id="iteration">—</dd></div>
+            <div><dt>Simulated time</dt><dd id="time">—</dd></div>
+          </dl>
+        </div>
+
+        <form id="settings" class="controls">
+          <fieldset id="inputs" disabled>
+            <legend class="sr-only">Initial conditions</legend>
+            <fieldset class="body-fields">
+              <legend>Earth</legend>
+              <div class="form-grid">
+                <label class="field">Mass<input type="number" step="any" value="10" min="0" required></label>
+                <label class="field">X position<input type="number" step="any" value="0" required></label>
+                <label class="field">Y position<input type="number" step="any" value="0" required></label>
+                <label class="field">X velocity<input type="number" step="any" value="0" required></label>
+                <label class="field">Y velocity<input type="number" step="any" value="-0.3" required></label>
+              </div>
+            </fieldset>
+            <fieldset class="body-fields">
+              <legend>Moon</legend>
+              <div class="form-grid">
+                <label class="field">Mass<input type="number" step="any" value="1" min="0" required></label>
+                <label class="field">X position<input type="number" step="any" value="1" required></label>
+                <label class="field">Y position<input type="number" step="any" value="0" required></label>
+                <label class="field">X velocity<input type="number" step="any" value="0" required></label>
+                <label class="field">Y velocity<input type="number" step="any" value="3" required></label>
+              </div>
+            </fieldset>
+          </fieldset>
+          <div class="actions">
+            <button id="play" disabled>Start</button>
+            <button id="step" class="secondary" type="button" disabled>Step</button>
+            <button id="reset" class="secondary" type="button" disabled>Reset</button>
+          </div>
+          <p class="hint">The time step is 0.03 in the original simulator’s units.</p>
+          <p id="status" class="hint" role="status">Loading the simulation engine…</p>
+          <p id="error" role="alert" hidden></p>
+          <button id="retry" type="button" class="secondary" hidden>Reload simulator</button>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <p>Based on Robert Vanderbei’s original Java application. Python runs in your browser via
+        <a href="https://pyodide.org/">Pyodide</a>. <a href="https://github.com/pubino/gravity-sim">Source on GitHub</a>.</p>
+    </footer>
+    <noscript><p>Enable JavaScript to run Python in your browser.</p></noscript>
+  </main>
+</body>
+</html>

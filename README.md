@@ -1,5 +1,12 @@
 # Gravity Simulator
 
+[Run in your browser](https://pubino.github.io/gravity-sim/).
+
+Select **Start** to run, **Step** to advance once, or **Reset** to use the current inputs from the beginning.
+Python runs locally in a Pyodide Web Worker.
+
+The browser model preserves the Java drift-kick update with `G = 1` and a step of 0.03 in simulator units. The position advances before the force is evaluated.
+
 Part of [Prof. Robert Vanderbei's Java Applications](https://pubino.github.io/vanderbei-apps#gravity-sim).
 
 An interactive Java application for simulating two-body gravitational dynamics. Originally developed by Professor Robert Vanderbei, Princeton University (1997).
@@ -99,3 +106,22 @@ The simulation uses Euler integration to solve Newton's equations of motion:
 4. **Velocity Update**: v += a * dt
 
 The gravitational constant G is normalized to 1 for simplicity.
+
+## Browser development
+
+Preview the static site locally with Docker, or use Python 3.13 and uv.
+
+```sh
+docker-compose up --build preview
+# Or build and serve directly
+uv sync --locked
+uv run python scripts/build_site.py
+uv run python -m http.server 8000 --bind 127.0.0.1 --directory build/site
+```
+
+Run the same checks as GitHub Actions. The Python tests compare the port against the original Java code in headless mode. Browser tests exercise the built site with Chromium.
+
+```sh
+docker-compose run --build --rm -T js-check
+docker-compose run --build --rm -T test
+```
